@@ -1,0 +1,76 @@
+/**
+ * {{pascalCase name}} Controller
+ *
+ * Business logic for {{camelCase name}} endpoints
+ */
+
+const catchAsync = require('../../../utils/catchAsync')
+const ApiError = require('../../../utils/ApiError')
+const httpStatus = require('http-status')
+const { db } = require('../../../utils/db')
+
+/**
+ * Get all {{camelCase name}}
+ * GET /v1/{{camelCase name}}
+ */
+const getAll = catchAsync(async (req, res) => {
+    // TODO: Implement logic
+    res.json({
+        message: 'Get all {{camelCase name}}',
+    })
+})
+
+/**
+ * Get {{camelCase name}} by ID
+ * GET /v1/{{camelCase name}}/:id
+ */
+const getById = catchAsync(async (req, res) => {
+    const { id } = req.params
+    // TODO: Implement logic
+    res.json({
+        message: `Get {{camelCase name}} ${id}`,
+    })
+})
+
+/**
+ * Create {{camelCase name}}
+ * POST /v1/{{camelCase name}}
+ */
+const create = catchAsync(async (req, res) => {
+    // TODO: Implement logic
+    res.status(httpStatus.CREATED).json({
+        message: 'Create {{camelCase name}}',
+    })
+})
+
+/**
+ * Update {{camelCase name}}
+ * PATCH /v1/{{camelCase name}}/:id
+ */
+const update = catchAsync(async (req, res) => {
+    const { id } = req.params
+    // TODO: Implement logic
+    res.json({
+        message: `Update {{camelCase name}} ${id}`,
+    })
+})
+
+/**
+ * Delete {{camelCase name}}
+ * DELETE /v1/{{camelCase name}}/:id
+ */
+const remove = catchAsync(async (req, res) => {
+    const { id } = req.params
+    // TODO: Implement logic
+    res.json({
+        message: `Delete {{camelCase name}} ${id}`,
+    })
+})
+
+module.exports = {
+    getAll,
+    getById,
+    create,
+    update,
+    remove,
+}

@@ -1,0 +1,108 @@
+/**
+ * Prisma Schema - Production-Grade Boilerplate
+ *
+ * This schema includes essential models for a production-ready API:
+ * - User: User accounts with metadata support
+ * - RefreshToken: Token whitelist for revocation support
+ * - Notification: In-app notification system
+ *
+ * Extend this schema with your application-specific models.
+ */
+
+datasource postgres {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+// =======================================
+// User Management & Authentication
+// =======================================
+
+model User {
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    // Basic Information
+    email    String  @unique
+    password String? // Hashed password (null for OAuth-only users)
+    name     String?
+    avatar   String? // Avatar URL
+
+    // Status
+    verified    Boolean   @default(false)
+    active      Boolean   @default(true)
+    lastLoginAt DateTime?
+
+    // Additional Data
+    metadata Json? // Flexible JSON field for application-specific user data
+
+    // Relationships
+    refreshTokens RefreshToken[]
+    notifications Notification[]
+
+    @@index([email])
+    @@index([email, verified])
+}
+
+model RefreshToken {
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    // Token tracking
+    jti         String   @unique // JWT ID
+    hashedToken String   // SHA-512 hashed refresh token
+    expiresAt   DateTime
+    valid       Boolean  @default(true)
+
+    // Security tracking
+    ip          String?
+    userAgent   String?
+    fingerprint String? // CAZ fingerprint
+
+    // Relationships
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId String
+
+    @@index([userId])
+    @@index([jti])
+    @@index([hashedToken])
+    @@index([userId, valid])
+}
+
+// =======================================
+// Notification System
+// =======================================
+
+model Notification {
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    // Notification Content
+    type    String // SYSTEM, INFO, SUCCESS, WARNING, ERROR, SECURITY
+    title   String
+    message String @db.Text
+
+    // Status
+    isRead Boolean   @default(false)
+    readAt DateTime?
+
+    // Additional Data
+    metadata  Json? // Additional metadata (e.g., related entity IDs, custom data)
+    actionUrl String? // Optional URL for action button/link
+
+    // Relationships
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId String
+
+    @@index([userId])
+    @@index([userId, isRead])
+    @@index([userId, createdAt])
+    @@index([type])
+}

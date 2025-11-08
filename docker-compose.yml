@@ -1,0 +1,45 @@
+networks:
+  xam-network:
+    external: true
+
+services:
+  xam-api:
+    container_name: xam-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+      - "2443:3000"
+      - "280:3000"
+    env_file:
+      - .env
+    environment:
+      # Override localhost with Docker container names for inter-container communication
+      NODE_ENV: "production"
+      DATABASE_URL: "postgresql://${STO_USER}:${STO_PASS}@xam-db:5432/${PG_DB_NAME}"
+      REDIS_HOST: "xam-cache"
+      REDIS_PORT: "6379"
+      INFLUX_URL: "http://xam-tdb:8086"
+      MINIO_ENDPOINT: "http://xam-minio:9000"
+      ZAI_URL: "http://zai-web-1:8000"
+    volumes:
+      - ./logs:/app/logs:rw
+      - ./uploads:/app/uploads:rw
+    restart: unless-stopped
+    networks:
+      - xam-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '4.0'
+        reservations:
+          memory: 1G
+          cpus: '1.0'

@@ -1,0 +1,27 @@
+/**
+ * {{pascalCase name}} Router
+ *
+ * Routes for {{camelCase name}} endpoints
+ */
+
+const express = require('express')
+const {{camelCase name}}Controller = require('./{{camelCase name}}.controller')
+const validate = require('../../../middlewares/validate')
+const { createSchema, updateSchema, getByIdSchema } = require('./{{camelCase name}}.validations')
+const authMiddleware = require('../../../middlewares/auth')
+
+const router = express.Router()
+
+// Public routes (if any)
+// router.get('/', {{camelCase name}}Controller.getAll)
+
+// Protected routes (require authentication)
+router.use(authMiddleware)
+
+router.get('/', {{camelCase name}}Controller.getAll)
+router.get('/:id', validate(getByIdSchema), {{camelCase name}}Controller.getById)
+router.post('/', validate(createSchema), {{camelCase name}}Controller.create)
+router.patch('/:id', validate(updateSchema), {{camelCase name}}Controller.update)
+router.delete('/:id', validate(getByIdSchema), {{camelCase name}}Controller.remove)
+
+module.exports = router

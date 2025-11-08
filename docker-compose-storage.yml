@@ -1,0 +1,107 @@
+name: xam-storage-services
+
+networks:
+  xam-network:
+    name: xam-network
+    driver: bridge
+services:
+# =================================================================
+  db:
+    container_name: xam-db
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: $STO_USER
+      POSTGRES_PASSWORD: $STO_PASS
+      POSTGRES_DB: xamdb
+    ports:
+      - "6001:5432"
+    volumes:
+      - ./ds/pg:/var/lib/postgresql/data 
+    networks:
+      - xam-network
+  adminer:
+    container_name: xam-db-admin
+    image: adminer:4
+    restart: always
+    depends_on: 
+      - db
+    ports:
+      - 6101:8080
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DEFAULT_DRIVER: pgsql
+      ADMINER_DEFAULT_db: xamdb
+      ADMINER_DESIGN: 'hydra'
+    networks:
+      - xam-network
+# =================================================================
+  redis:
+    container_name: xam-cache
+    image: redis:8.0-rc1
+    restart: always
+    command: redis-server --save 20 1 --loglevel warning --requirepass $STO_PASS
+    volumes:
+      - ./ds/redis:/data
+    ports:
+      - "6002:6379"
+    networks:
+      - xam-network
+  redisCommander: 
+    container_name: xam-cache-admin
+    image: rediscommander/redis-commander:latest
+    depends_on:
+      - redis
+    ports:
+      - "6102:8081"
+    environment:
+      REDIS_HOSTS: local:redis:6379:0:$STO_PASS
+      HTTP_USER: $STO_USER
+      HTTP_PASSWORD: $STO_PASS
+    networks:
+      - xam-network
+# =================================================================
+  influxdb:
+    container_name: xam-tdb
+    image: influxdb:2.7.11
+    restart: always
+    ports:
+      - "6103:8086"
+    volumes:
+      - ./ds/influx:/var/lib/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=$STO_USER
+      - DOCKER_INFLUXDB_INIT_PASSWORD=$STO_PASS
+      - DOCKER_INFLUXDB_INIT_ORG=$INFLUX_ORG
+      - DOCKER_INFLUXDB_INIT_BUCKET=$INFLUX_BUCKET
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=$STO_PASS
+    networks:
+      - xam-network
+# =================================================================
+  chroma:
+    container_name: xam-chroma
+    image: chromadb/chroma:1.0.15
+    restart: always
+    ports:
+      - "6003:8000"
+    volumes:
+      - ./ds/chroma:/data
+    environment:
+      - CHROMA_SERVER_CORS_ALLOW_ORIGINS=*
+      - CHROMA_SERVER_HOST=0.0.0.0
+      - CHROMA_SERVER_HTTP_PORT=8000
+      - IS_PERSISTENT=TRUE
+    networks:
+      - xam-network
+  chromaui:
+    container_name: xam-chroma-ui
+    image: fengzhichao/chromadb-admin
+    restart: always
+    depends_on:
+      - chroma
+    ports:
+      - "6104:3001"
+    networks:
+      - xam-network
+# =================================================================

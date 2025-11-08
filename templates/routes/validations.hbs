@@ -1,0 +1,36 @@
+const Joi = require('joi')
+
+/**
+ * {{pascalCase name}} Validation Schemas
+ *
+ * Joi schemas for validating {{camelCase name}} endpoints
+ */
+
+const getByIdSchema = {
+    params: Joi.object().keys({
+        id: Joi.string().uuid().required(),
+    }),
+}
+
+const createSchema = {
+    body: Joi.object().keys({
+        // TODO: Add your fields here
+        name: Joi.string().required(),
+    }),
+}
+
+const updateSchema = {
+    params: Joi.object().keys({
+        id: Joi.string().uuid().required(),
+    }),
+    body: Joi.object().keys({
+        // TODO: Add your fields here
+        name: Joi.string().optional(),
+    }),
+}
+
+module.exports = {
+    getByIdSchema,
+    createSchema,
+    updateSchema,
+}

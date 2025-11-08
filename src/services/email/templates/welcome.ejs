@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to <%= companyName %></title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        .header { background: linear-gradient(135deg, <%= primaryColor %> 0%, <%= primaryColor %>dd 100%); padding: 50px 30px; text-align: center; color: #ffffff; }
+        .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+        .header p { font-size: 18px; opacity: 0.95; }
+        .content { padding: 40px 30px; }
+        .greeting { font-size: 22px; font-weight: 600; color: #333; margin-bottom: 20px; }
+        .message { color: #333; font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
+        .highlight-box { background: linear-gradient(135deg, <%= primaryColor %>15 0%, <%= primaryColor %>05 100%); border-left: 4px solid <%= primaryColor %>; border-radius: 8px; padding: 25px; margin: 30px 0; }
+        .highlight-box h3 { color: #333; font-size: 18px; margin-bottom: 12px; }
+        .highlight-box ul { padding-left: 20px; }
+        .highlight-box li { color: #555; font-size: 15px; margin: 8px 0; }
+        .footer { background: #f8f9fa; padding: 30px; text-align: center; color: #666; font-size: 14px; }
+        .footer p { margin: 5px 0; }
+        .footer a { color: <%= primaryColor %>; text-decoration: none; }
+        @media (max-width: 600px) { .container { border-radius: 0; } .header, .content, .footer { padding: 24px 20px; } .header h1 { font-size: 26px; } .greeting { font-size: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Welcome to <%= companyName %>!</h1>
+            <p>We're excited to have you on board</p>
+        </div>
+        <div class="content">
+            <div class="greeting">Hello <%= userName %>!</div>
+            <p class="message">Thank you for creating an account with <%= companyName %>. We're thrilled to have you join our community!</p>
+            <p class="message">Your account has been successfully created with the email address: <strong><%= userEmail %></strong></p>
+            <div class="highlight-box">
+                <h3>🚀 Getting Started</h3>
+                <ul>
+                    <li>Complete your profile to personalize your experience</li>
+                    <li>Explore our features and discover what <%= companyName %> can do for you</li>
+                    <li>Reach out to our support team if you need any assistance</li>
+                </ul>
+            </div>
+            <p class="message">If you have any questions or need help getting started, our support team is always here to assist you.</p>
+            <p class="message">Welcome aboard, and let's get started!</p>
+            <p class="message" style="margin-top: 30px;">Best regards,<br><strong>The <%= companyName %> Team</strong></p>
+        </div>
+        <div class="footer">
+            <p>© <%= year %> <strong><%= companyName %></strong>. All rights reserved.</p>
+            <p>Need help? Contact us at <a href="mailto:<%= supportEmail %>"><%= supportEmail %></a></p>
+        </div>
+    </div>
+</body>
+</html>
